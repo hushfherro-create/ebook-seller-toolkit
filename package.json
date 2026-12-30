@@ -1,0 +1,21 @@
+{
+  "name": "ebook-launch-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free client-side tools for African independent ebook sellers: pricing, earnings, launch posts, and a launch checklist.",
+  "type": "module",
+  "author": "Habeeb Adesola",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

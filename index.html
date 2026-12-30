@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free tools for African ebook sellers: price a book in naira, estimate earnings after fees, write launch posts in English and French, and follow a launch checklist."
+    />
+    <meta name="theme-color" content="#1e3d34" />
+    <meta name="author" content="Habeeb Adesola" />
+    <meta property="og:title" content="Launch Kit" />
+    <meta property="og:description" content="Free tools for African ebook sellers: price a book, estimate earnings, write launch posts, and follow a launch checklist." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Launch Kit — tools for African ebook sellers</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Noto+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to tools</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">Free · open source · works on your phone</p>
+        <h1>Launch Kit</h1>
+        <p class="lede">
+          Price an ebook in naira, see what you keep after store fees, write the
+          launch posts, and tick off a practical launch checklist. Made for
+          independent sellers on Selar, Payhip, Gumroad, and similar stores.
+        </p>
+        <p class="byline">By Habeeb Adesola, ebook author and marketer in Akure</p>
+      </div>
+    </header>
+
+    <nav class="tool-nav" aria-label="Tools">
+      <div class="wrap tool-nav-inner">
+        <a href="#price" data-tool="price">Price</a>
+        <a href="#earnings" data-tool="earnings">Earnings</a>
+        <a href="#posts" data-tool="posts">Posts</a>
+        <a href="#checklist" data-tool="checklist">Checklist</a>
+      </div>
+    </nav>
+
+    <main id="main" class="wrap">
+      <section id="price" class="tool" data-panel="price" aria-labelledby="price-title">
+        <h2 id="price-title" tabindex="-1">Ebook price calculator</h2>
+        <p class="intro">
+          Enter the naira price you have in mind. Launch Kit converts it and
+          suggests a rounded local list price for each market.
+        </p>
+
+        <form id="price-form" class="card" novalidate>
+          <label for="price-ngn">Price in naira</label>
+          <div class="price-entry">
+            <span aria-hidden="true">₦</span>
+            <input
+              id="price-ngn"
+              name="price"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="e.g. 3500"
+              required
+            />
+          </div>
+          <div class="chips" role="group" aria-label="Common naira prices">
+            <button type="button" data-price="1500">₦1,500</button>
+            <button type="button" data-price="2500">₦2,500</button>
+            <button type="button" data-price="3500">₦3,500</button>
+            <button type="button" data-price="5000">₦5,000</button>
+            <button type="button" data-price="7500">₦7,500</button>
+            <button type="button" data-price="10000">₦10,000</button>
+          </div>
+          <p id="price-error" class="error" hidden></p>
+        </form>
+
+        <div class="rate-bar">
+          <p id="rate-status" role="status">Loading exchange rates…</p>
+          <button type="button" id="refresh-rates" class="text-button">Refresh rates</button>
+        </div>
+
+        <div id="price-results" class="quote-list" aria-live="polite"></div>
+        <p class="fine-print">
+          Suggested prices are guides for a store listing. Check what your
+          platform allows, and what buyers in that country usually pay.
+        </p>
+      </section>
+
+      <section id="earnings" class="tool" data-panel="earnings" aria-labelledby="earnings-title" hidden>
+        <h2 id="earnings-title" tabindex="-1">Earnings and affiliate calculator</h2>
+        <p class="intro">
+          See what one sale leaves you after the platform fee and an affiliate
+          commission, then multiply it by the number of sales.
+        </p>
+
+        <form id="earnings-form" class="card" novalidate>
+          <label for="preset">Platform preset</label>
+          <select id="preset" name="preset"></select>
+          <p id="preset-note" class="fine-print"></p>
+
+          <div class="split">
+            <div>
+              <label for="earn-price">Price</label>
+              <input id="earn-price" name="price" inputmode="decimal" autocomplete="off" value="3500" />
+            </div>
+            <div>
+              <label for="earn-currency">Currency</label>
+              <select id="earn-currency" name="currency"></select>
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <label for="fee-percent">Platform fee %</label>
+              <input id="fee-percent" name="feePercent" inputmode="decimal" value="4" />
+            </div>
+            <div>
+              <label for="fixed-fee">Fixed fee per sale</label>
+              <input id="fixed-fee" name="fixedFee" inputmode="decimal" value="50" />
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <label for="commission">Affiliate commission %</label>
+              <input id="commission" name="commission" inputmode="decimal" value="20" />
+            </div>
+            <div>
+              <label for="sales">Number of sales</label>
+              <input id="sales" name="sales" inputmode="numeric" value="25" />
+            </div>
+          </div>
+          <p id="earnings-error" class="error" hidden></p>
+        </form>
+
+        <div id="earnings-results" class="result-grid" aria-live="polite"></div>
+        <p class="fine-print">
+          Commission is calculated on the listed price. Some stores calculate it
+          on the amount left after their own fee, so confirm the rule on your
+          platform.
+        </p>
+      </section>
+
+      <section id="posts" class="tool" data-panel="posts" aria-labelledby="posts-title" hidden>
+        <h2 id="posts-title" tabindex="-1">Book launch post generator</h2>
+        <p class="intro">
+          Fill in four details. Launch Kit writes ready-to-copy captions for
+          TikTok, Instagram, X, WhatsApp status, and Facebook, in English and
+          French. The templates are in French. Your title, pitch, and audience
+          stay in the words you typed. Nothing is sent to an AI service.
+        </p>
+
+        <form id="posts-form" class="card" novalidate>
+          <label for="book-title">Book title</label>
+          <input id="book-title" name="title" maxlength="120" autocomplete="off" />
+
+          <label for="book-pitch">One-line pitch</label>
+          <textarea id="book-pitch" name="pitch" maxlength="180" rows="3"></textarea>
+
+          <label for="book-audience">Who it is for</label>
+          <input id="book-audience" name="audience" maxlength="80" autocomplete="off" />
+
+          <label for="book-link">Store link</label>
+          <input id="book-link" name="link" inputmode="url" autocomplete="off" placeholder="https://selar.com/your-book" />
+          <p class="fine-print">Optional. If you leave it blank, the posts say “link in bio”.</p>
+
+          <p id="posts-error" class="error" hidden></p>
+          <button type="submit" class="primary">Write the posts</button>
+        </form>
+
+        <div class="lang-toggle" role="group" aria-label="Caption language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+          <button type="button" data-lang="both" aria-pressed="false">Both</button>
+        </div>
+
+        <div id="post-results" class="caption-list" aria-live="polite"></div>
+      </section>
+
+      <section id="checklist" class="tool" data-panel="checklist" aria-labelledby="checklist-title" hidden>
+        <h2 id="checklist-title" tabindex="-1">Launch checklist</h2>
+        <p class="intro">
+          A practical list for launching an ebook in Africa. Progress stays in
+          this browser, on this device.
+        </p>
+
+        <div class="card progress-card">
+          <p id="checklist-progress" class="progress-label">0 of 0 done</p>
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-bar" class="progress-bar"></div>
+          </div>
+          <button type="button" id="reset-checklist" class="text-button">Reset progress</button>
+        </div>
+
+        <div id="checklist-groups"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Launch Kit runs in your browser. It does not create an account and does
+          not store your prices, posts, or checklist on a server.
+        </p>
+        <p>
+          Exchange rates come from the free
+          <a href="https://github.com/fawazahmed0/exchange-api" rel="noopener noreferrer">currency-api</a>.
+          If that service is unavailable, the calculator uses
+          <a href="https://www.exchangerate-api.com" rel="noopener noreferrer">Rates By Exchange Rate API</a>,
+          then the last rates saved on this device, then a bundled offline snapshot.
+        </p>
+        <p>MIT licence. Built by Habeeb Adesola as an open-source portfolio project.</p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>
+      <p class="noscript">Launch Kit needs JavaScript for the calculators, posts, and checklist.</p>
+    </noscript>
+  </body>
+</html>
